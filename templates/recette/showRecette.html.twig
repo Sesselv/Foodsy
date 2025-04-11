@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% endblock %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+{% block body %}
+
+<div class="container">
+
+    <section class="recipe-block">
+        <h2>{{ recette.name }}</h2>
+        <img src="{{ asset('images/' ~ recette.image) }}" class="card-img-top" alt="{{ recette.name }}">
+        <ul>
+            <li><strong> Ingredients:</strong>{{ recette.ingredients }}</li>
+            <li> <strong> Etapes : </strong>{{ recette.steps}}</li>
+            <li> <strong> Durée : </strong>{{ recette.duration }}</li>
+        </ul>
+    </section>
+</div>
+<h3>Tout les commentaires pour cette recette ! </h3>
+{% endblock %}
+
+{% block comment %}
+
+
+
+<section class="comment_container">
+    {% if recette.comments is not empty %}
+    {% for comment in recette.comments %}
+    <section class="comment">
+        <h1>{{ comment.user}}</h1>
+        <p>{{ comment.contenu }}</p>
+    </section>
+    {% endfor %}
+    {% else %}
+    <p>Aucun commentaire pour cet article.</p>
+    {% endif %}
+</section>
+
+
+{% endblock %}
+
+{% block content %}
+
+
+<h1>AJOUTER UN COMMENTAIRE</h1>
+<div class="Add_comment">
+    {{ form_start(form) }}
+    {{ form_row(form.contenu) }}
+    <button type="submit">Valider</button>
+    {{ form_end(form) }}
+</div>
+
+
+{% endblock %}

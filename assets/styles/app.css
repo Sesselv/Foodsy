@@ -1,3 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+
 body {
-    background-color: skyblue;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+
+}
+
+h3 {
+    color: rgb(255, 202, 67);
+    font-size: 5rem;
+    font-family: lilita one;
+    text-align: center;
+    margin: 50px;
+
+}
+
+header a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+header .container {
+    max-width: 700px;
+    margin-inline: auto
+}
+
+.comment_container {
+    display: flex;
+    flex-direction: row;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 500px;
+
+
+}
+
+.comment {
+    background-color: rgb(242, 242, 242);
+    background-size: fit-content;
+    padding: 0.5em;
+    margin-block: 5rem;
+    max-width: 500px;
+
+}
+
+.formArticle {
+    background-color: bisque;
+    padding: 25px;
+    border-radius: 1em;
+}
+
+
+
+#formBtn {
+    color: #ffffff !important;
+    background-color: #ff8929;
+}
+
+#headerBtnGroup,
+#tri {
+    display: flex;
+    justify-content: center;
+    background-color: #ff8929;
+    color: #ffffff;
+
+
+}
+
+#headerBtnGroup label,
+.tri {
+    color: #ffffff;
+
+
+}
+
+.container {
+    max-width: 1100px;
+    margin-inline: auto
+}
+
+.login-block {
+    max-width: 350px;
+    margin-inline: auto;
+}
+
+.recipe-block {
+    padding: 2em;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 cartes par ligne */
+    gap: 2em;
+    justify-items: center;
+    background-color: rgb(255, 234, 180);
+    border-radius: 2em;
+    margin-block: 5rem;
+}
+
+.main-block {
+    padding: 2em;
+
+    justify-content: center;
+    background-color: rgb(255, 234, 180);
+    border-radius: 2em;
+    margin-block: 5rem;
+
+}
+
+.container2 {
+    justify-items: center;
+    background-color: rgb(255, 234, 180);
+    border-radius: 2em;
+    width: 80%;
+}
+
+
+
+.card {
+    position: relative;
+    display: block;
+    border-radius: 2em;
+    overflow: hidden;
+    text-decoration: none;
+    width: 18em;
+    border: 3px solid rgb(255, 202, 67);
+}
+
+.cards {
+    /* display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em; */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+
+.card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    border-radius: 1em;
+    background-color: rgb(255, 202, 67);
+    transform: translateY(100%);
+    transition: .2s ease-in-out;
+}
+
+.card:hover .card__overlay {
+    transform: translateY(0);
+}
+
+.card__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.6em;
+    background-color: rgb(255, 202, 67);
+    transform: translateY(-100%);
+    transition: .2s ease-in-out;
+}
+
+.card__arc {
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    z-index: 1;
+}
+
+.card__arc path {
+    fill: rgb(255, 202, 67);
+    d: path("M 40 80 c 22 0 40 -22 40 -40 v 40 Z");
+}
+
+.card:hover .card__header {
+    transform: translateY(0);
+}
+
+
+.card__title {
+    font-size: 1em;
+    margin: 0 0 .3em;
+    color: #ffffff;
+}
+
+.card__status {
+    font-size: .8em;
+    color: #ffffff;
+}
+
+#articleBtn {
+    color: #ffb429;
+    font-family: "MockFlowFont";
+    background-color: #ffffff !important;
+    border-radius: 0em 2em !important;
+
+}
+
+.btn:hover {
+    color: #ffb429 !important;
+}
+
+table {
+    border-collapse: collapse;
+    border: 2px solid rgb(140 140 140);
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    background-color: aliceblue;
+}
+
+caption {
+    caption-side: top;
+    padding: 10px;
+    font-weight: bold;
+    color: rgb(2, 2, 2);
+}
+
+thead,
+tfoot {
+    background-color: rgb(228 240 245);
+}
+
+th,
+td {
+    border: 1px solid rgb(160 160 160);
+    padding: 8px 10px;
+}
+
+td:last-of-type {
+    text-align: center;
+}
+
+tbody>tr:nth-of-type(even) {
+    background-color: rgb(237 238 242);
+}
+
+tfoot th {
+    text-align: right;
+}
+
+tfoot td {
+    font-weight: bold;
+}
+
+.Add {
+    display: flex;
+    /* justify-content: center; */
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centrer le contenu */
+    text-align: center;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+@media (max-width: 800px) {
+    .recipe-block {
+        grid-template-columns: repeat(2, 2fr);
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .recipe-block {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
 }

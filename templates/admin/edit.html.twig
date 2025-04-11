@@ -1,0 +1,19 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}{% endblock %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+{% block body %}
+
+
+
+<h1>EDITER</h1>
+{{ form_start(form) }}
+{{ form_row(form.name) }}
+<button type="submit">Valider</button>
+{{ form_end(form) }}
+
+
+ {% if app.user %}
+{{app.user.username}}
+{% endif %}
+{% endblock %} 

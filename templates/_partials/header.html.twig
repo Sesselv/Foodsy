@@ -1,0 +1,32 @@
+<header>
+    <h3>Foodsy&#x1F35B;</h3>
+    <section class="fomulaire">
+
+        <div class="header container">
+        <div class="btn-group btn-group-toggle" data-toggle="buttons" id="headerBtnGroup">
+            <label class="btn" id="headerBtn">
+                <a href="{{ path('app_login') }}">
+                    Se connecter/S'inscrire
+                </a>
+            </label>
+            <label class="btn ">
+                <span>Categories</span>
+            </label>
+            <label class="btn ">
+                <span>Filtrer par</span>
+            </label>
+
+            <div class="btn-group" id="dropD">
+                <button type="button" class="btn" data-bs-toggle="dropdown">
+                    <span class="tri">Trier par</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{{ path('home_desc') }}">Recettes les plus récentes</a></li>
+                    <li><a class="dropdown-item" href="{{ path('home_asc') }}">Recettes les plus anciennes</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    </section>
+</header>

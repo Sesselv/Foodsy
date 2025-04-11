@@ -1,0 +1,63 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}Hello AdminController!{% endblock %}
+
+{% block body %}
+
+<a href="{{ path('home') }}">Accueil du site</a>
+
+<section class="container2">
+
+    <table>
+        {# <caption> Liste des produits :
+            <a href="{{ path('add_produits')}}">➕</a>
+        </caption> #}
+
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Ingredients</th>
+            <th scope="col">Steps</th>
+            <th scope="col">Action</th>
+        </tr>
+        {% for recette in recettes %}
+        <tbody>
+            <tr>
+                <th scope="row">{{recette.id}}</th>
+                <td><strong> {{recette.name}}</strong></td>
+                <td><strong> {{recette.ingredients}}</strong></td>
+                <td><strong> {{recette.steps}}</strong></td>
+                <td> <a href="{{ path('recette_show', {'id': recette.id}) }}"> 👁️‍🗨️</a>
+                    <button class="btn" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modalWindow{{recette.id }}">➖</button>
+                    <a href="{{ path('recette_edit', {'id': recette.id})}}">✏️</a>
+
+                </td>
+            </tr>
+        </tbody>
+
+        <div class="modal fade" id="modalWindow{{ recette.id }}" aria-labelledby="modal exemple" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Etes vous sûr de supprimer?</h3>
+                        <div class="modal-body">
+                            <p>Attention vous allez supprimer le produit {{ recette.name}}!
+                            <div class="modal-footer">
+                                <a href="{{ path('recette_remove', {'id': recette.id})}}" class="btn btn-warning">
+                                    Supprimer</a>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+
+                                {# <a href="{{ path('app_admin')}}" class="btn btn-primary" data-bs-dismiss="modal"
+                                    data-bs-target="#modalWindow" aria-label="close"> Retour
+                                </a> #}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+    </table>
+</section>
+
+{% endblock %}
